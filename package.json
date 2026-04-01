@@ -5,6 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cpanel": "next build",
+    "build:cpanel:zip": "bash scripts/build-cpanel-safe.sh",
+    "build:cpanel:safe": "bash scripts/build-cpanel-safe.sh",
+    "build:cpanel:tar": "bash scripts/build-cpanel-safe.sh",
     "start": "next start",
     "lint": "eslint ."
   },

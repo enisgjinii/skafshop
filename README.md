@@ -24,6 +24,41 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Deploy to cPanel (Static Hosting)
+
+This project is configured for static export (`output: 'export'`) so you can deploy it on standard cPanel hosting.
+
+1. Build export files:
+
+```bash
+pnpm run build:cpanel
+```
+
+Or build and package everything into one upload file:
+
+```bash
+pnpm run build:cpanel:zip
+```
+
+This creates both `skafshop-cpanel.zip` and `skafshop-cpanel.tar.gz` in the project root.
+
+If your hosting antivirus flags the ZIP, the safe packaging flow (already wired in `build:cpanel:zip`) does two things:
+
+- builds with Webpack (`next build --webpack`) instead of Turbopack bundles
+- removes unused demo/legacy font files from `out/assets/Macan Font` and keeps only the required `.woff2` files
+
+If ZIP is still blocked (`Sanesecurity.Foxhole.JS_Zip_*`), use one of these:
+
+- Upload `skafshop-cpanel.tar.gz` instead (if your cPanel can extract tar.gz)
+- Or upload `out/` files directly via FTP/SFTP to `public_html/` (no archive)
+
+1. After build, use the generated `out/` directory.
+1. Upload **contents of `out/`** (not the folder itself) to your cPanel `public_html/` directory,
+   or upload `skafshop-cpanel.zip` and extract it inside `public_html/`.
+1. If `public_html` already has old files, remove/replace them before upload.
+
+Your site will be served as static files directly by Apache/cPanel.
+
 ## Learn More
 
 To learn more, take a look at the following resources:
