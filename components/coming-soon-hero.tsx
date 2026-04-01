@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 
 const subtitle = 'Coming Soon'
+const chars = subtitle.split('')
 
 export function ComingSoonHero() {
   return (
@@ -23,12 +24,53 @@ export function ComingSoonHero() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
+          initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ delay: 0.38, duration: 0.55, ease: 'easeOut' }}
-          className="mx-auto mt-2 max-w-2xl text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-white md:text-7xl"
+          transition={{ delay: 0.2, duration: 0.7, ease: 'easeOut' }}
+          className="relative mx-auto mt-2 max-w-3xl text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-white md:text-7xl"
         >
-          {subtitle}
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 text-cyan-200/35 blur-[6px]"
+            animate={{ opacity: [0.5, 0.95, 0.5] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            {subtitle}
+          </motion.span>
+
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <motion.span
+              className="absolute inset-y-0 -left-1/2 w-1/3 rotate-12 bg-gradient-to-r from-transparent via-white/55 to-transparent blur-[1px]"
+              animate={{ x: ['-120%', '320%'] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1 }}
+            />
+          </motion.span>
+
+          <span className="relative text-white [text-shadow:0_0_22px_rgba(96,165,250,0.55)]">
+            {chars.map((char, index) => (
+              <motion.span
+                key={`${char}-${index}`}
+                className="inline-block"
+                initial={{ opacity: 0, y: 22, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: [0, -3, 0], filter: 'blur(0px)' }}
+                transition={{
+                  delay: 0.38 + index * 0.06,
+                  duration: 0.55,
+                  y: {
+                    delay: 1.2 + index * 0.04,
+                    duration: 1.9,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  },
+                }}
+              >
+                {char === ' ' ? '\u00A0' : char}
+              </motion.span>
+            ))}
+          </span>
         </motion.h1>
       </motion.div>
     </section>
