@@ -3,8 +3,8 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Coming Soon',
-  description: 'Skafshop.com is launching soon with a bold and modern shopping experience.',
+  title: 'Music X Crack',
+  description: 'Music X Crack helps artists and rights holders submit catalogs for acquisition review.',
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="font-sans antialiased bg-[#04050a] text-white">
+      <body className="font-sans antialiased bg-background text-foreground">
         {children}
         <Analytics />
       </body>
