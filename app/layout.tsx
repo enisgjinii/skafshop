@@ -3,7 +3,7 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Skafshop — Coming Soon',
+  title: 'Coming Soon',
   description: 'Skafshop.com is launching soon with a bold and modern shopping experience.',
   icons: {
     icon: '/favicon.svg',
