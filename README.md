@@ -24,6 +24,37 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Airtable lead capture setup
+
+This app submits catalog leads to Airtable through `POST /api/submissions`.
+
+> Important: API routes require a server runtime. If you deploy this project as static export (`output: 'export'`) to cPanel, `/api/submissions` will not run there.
+
+1. Create an Airtable base and a table (default name: `Leads`).
+2. Add these environment variables in `.env`:
+    - `AIRTABLE_API_KEY` (Personal Access Token)
+    - `AIRTABLE_BASE_ID`
+    - `AIRTABLE_TABLE_NAME` (for example: `Leads`)
+3. In the Airtable table, create these fields (exact names):
+    - `Submission ID`
+    - `Submission Time`
+    - `Claim Token`
+    - `Artist Name`
+    - `Country`
+    - `Preferred Language`
+    - `Monthly Revenue Range`
+    - `Rights Ownership`
+    - `YouTube Links`
+    - `Spotify URL`
+    - `Apple Music URL`
+    - `TikTok URL`
+    - `Drive Folder URL`
+    - `Notes`
+    - `Accepted Terms`
+    - `Wants Account`
+
+If any Airtable variable is missing, the API returns a clear configuration error so leads are not silently dropped.
+
 ## Deploy to cPanel (Static Hosting)
 
 This project is configured for static export (`output: 'export'`) so you can deploy it on standard cPanel hosting.

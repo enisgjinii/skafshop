@@ -120,6 +120,10 @@ function parseLinks(input: string) {
     .filter(Boolean)
 }
 
+function getInvalidYoutubeLink(links: string[]) {
+  return links.find((link) => !/youtube\.com|youtu\.be/i.test(link))
+}
+
 // Animation variants for consistent animations throughout the app
 const fadeInUp = {
   hidden: { opacity: 0, y: 60 },
@@ -400,6 +404,8 @@ export function MusicXPlatform() {
   const progressWidthClass = ['w-1/3', 'w-2/3', 'w-full'][step] ?? 'w-1/3'
 
   const nextStep = async () => {
+    setError('')
+
     const fieldsByStep: Array<Array<keyof CatalogSubmissionInput>> = [
       ['artistName', 'country', 'preferredLanguage', 'monthlyRevenueRange', 'rightsOwnership'],
       ['spotifyUrl', 'appleMusicUrl', 'tiktokUrl', 'driveFolderUrl'],
@@ -409,6 +415,19 @@ export function MusicXPlatform() {
     if (step === 1) {
       const links = parseLinks(youtubeText)
       setValue('youtubeLinks', links, { shouldValidate: true })
+
+      if (links.length === 0) {
+        setError('Please add at least one YouTube channel or video URL before continuing.')
+        await trigger('youtubeLinks', { shouldFocus: true })
+        return
+      }
+
+      const invalidYoutubeLink = getInvalidYoutubeLink(links)
+      if (invalidYoutubeLink) {
+        setError(`Only YouTube links are allowed in this box. Invalid link: ${invalidYoutubeLink}`)
+        await trigger('youtubeLinks', { shouldFocus: true })
+        return
+      }
     }
 
     const valid = await trigger(fieldsByStep[step], { shouldFocus: true })
@@ -1490,6 +1509,9 @@ export function MusicXPlatform() {
                           <div className="mb-2">
                             <p className="text-xs text-muted-foreground">
                               Include your main YouTube channel and your best-performing videos (one per line)
+                            </p>
+                            <p className="mt-1 text-xs text-amber-300/90">
+                              Only YouTube URLs are valid here (use the Google Drive field below for screenshots)
                             </p>
                           </div>
                           <textarea

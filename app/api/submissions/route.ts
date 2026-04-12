@@ -2,8 +2,95 @@ import { randomUUID } from 'crypto'
 import { NextResponse } from 'next/server'
 import { catalogSubmissionSchema } from '@/lib/submission-schema'
 
+const AIRTABLE_API_BASE_URL = 'https://api.airtable.com/v0'
+
+function getAirtableConfig() {
+  return {
+    token: process.env.AIRTABLE_API_KEY ?? process.env.AIRTABLE_TOKEN,
+    baseId: process.env.AIRTABLE_BASE_ID,
+    tableName: process.env.AIRTABLE_TABLE_NAME,
+  }
+}
+
+function getMissingAirtableVars() {
+  const config = getAirtableConfig()
+  const missing: string[] = []
+
+  if (!config.token) missing.push('AIRTABLE_API_KEY (or AIRTABLE_TOKEN)')
+  if (!config.baseId) missing.push('AIRTABLE_BASE_ID')
+  if (!config.tableName) missing.push('AIRTABLE_TABLE_NAME')
+
+  return missing
+}
+
+async function createAirtableLead(params: {
+  submissionId: string
+  claimToken: string
+  submissionTime: string
+  payload: ReturnType<typeof catalogSubmissionSchema.parse>
+}) {
+  const { submissionId, claimToken, submissionTime, payload } = params
+  const config = getAirtableConfig()
+
+  const response = await fetch(
+    `${AIRTABLE_API_BASE_URL}/${config.baseId}/${encodeURIComponent(config.tableName ?? '')}`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${config.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        records: [
+          {
+            fields: {
+              'Submission ID': submissionId,
+              'Submission Time': submissionTime,
+              'Claim Token': claimToken,
+              'Artist Name': payload.artistName,
+              Country: payload.country,
+              'Preferred Language': payload.preferredLanguage,
+              'Monthly Revenue Range': payload.monthlyRevenueRange,
+              'Rights Ownership': payload.rightsOwnership,
+              'YouTube Links': payload.youtubeLinks.join('\n'),
+              'Spotify URL': payload.spotifyUrl || '',
+              'Apple Music URL': payload.appleMusicUrl || '',
+              'TikTok URL': payload.tiktokUrl || '',
+              'Drive Folder URL': payload.driveFolderUrl || '',
+              Notes: payload.notes || '',
+              'Accepted Terms': payload.acceptsTerms ? 'yes' : 'no',
+              'Wants Account': payload.wantsAccount ? 'yes' : 'no',
+            },
+          },
+        ],
+        typecast: true,
+      }),
+    }
+  )
+
+  if (!response.ok) {
+    const airtableError = await response.text()
+    throw new Error(`Airtable create record failed (${response.status}): ${airtableError}`)
+  }
+
+  return response.json()
+}
+
 export async function POST(request: Request) {
   try {
+    const missingAirtableVars = getMissingAirtableVars()
+
+    if (missingAirtableVars.length > 0) {
+      console.error('❌ Airtable environment is not configured:', missingAirtableVars)
+      return NextResponse.json(
+        {
+          ok: false,
+          message: `Airtable is not configured. Missing: ${missingAirtableVars.join(', ')}`,
+        },
+        { status: 503 }
+      )
+    }
+
     const payload = await request.json()
     console.log('📝 New submission received:', { 
       artistName: payload.artistName, 
@@ -29,6 +116,13 @@ export async function POST(request: Request) {
     const claimToken = randomUUID()
     const submissionTime = new Date().toISOString()
 
+    await createAirtableLead({
+      submissionId,
+      claimToken,
+      submissionTime,
+      payload: parsed.data,
+    })
+
     // Log the successful submission
     console.log('✅ Submission processed successfully:', {
       submissionId,
@@ -37,13 +131,11 @@ export async function POST(request: Request) {
       submissionTime,
     })
 
-    // Here you would typically:
-    // 1. Store the submission in a database
-    // 2. Send confirmation email to the artist
-    // 3. Notify your team about the new submission
-    // 4. Queue background processing for YouTube/Drive analysis
+    // Optional next steps:
+    // 1. Send confirmation email to the artist
+    // 2. Notify your team about the new submission
+    // 3. Queue background processing for YouTube/Drive analysis
 
-    // Simulate some processing
     console.log('🔄 Processing catalog submission...', {
       youtubeLinksCount: parsed.data.youtubeLinks.length,
       hasDriveFolder: !!parsed.data.driveFolderUrl,
@@ -64,6 +156,7 @@ export async function POST(request: Request) {
         expiresInHours: 48,
       },
       integrations: {
+        airtableEnabled: true,
         youtubeApiEnabled,
         driveIntegrationEnabled,
       },
