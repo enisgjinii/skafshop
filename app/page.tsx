@@ -1,5 +1,5 @@
-import { MusicXPlatform } from '@/components/musicx-platform'
+import { GlobeDistroPlatform } from '@/components/globedistro-platform'
 
 export default function HomePage() {
-  return <MusicXPlatform />
+  return <GlobeDistroPlatform />
 }

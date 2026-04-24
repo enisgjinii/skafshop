@@ -3,8 +3,8 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Music X Crack',
-  description: 'Music X Crack helps artists and rights holders submit catalogs for acquisition review.',
+  title: 'GlobeDistro',
+  description: 'GlobeDistro helps artists and rights holders submit catalogs for acquisition review.',
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',

@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[2421,[],"ViewportBoundary"]
-3:I[2421,[],"MetadataBoundary"]
+2:I[59136,["/_next/static/chunks/08z1ulc8qtyz_.js","/_next/static/chunks/0z5oa9xw.scgv.js"],"ViewportBoundary"]
+3:I[59136,["/_next/static/chunks/08z1ulc8qtyz_.js","/_next/static/chunks/0z5oa9xw.scgv.js"],"MetadataBoundary"]
 4:"$Sreact.suspense"
-5:I[5808,[],"IconMark"]
-0:{"rsc":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Music X Crack"}],["$","meta","1",{"name":"description","content":"Music X Crack helps artists and rights holders submit catalogs for acquisition review."}],["$","link","2",{"rel":"shortcut icon","href":"/favicon.svg"}],["$","link","3",{"rel":"icon","href":"/favicon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/apple-icon.png"}],["$","$L5","5",{}]]}]}]}],null]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"FZgPbXLYJV-kNAOTKu_kx"}
+5:I[22535,["/_next/static/chunks/08z1ulc8qtyz_.js","/_next/static/chunks/0z5oa9xw.scgv.js"],"IconMark"]
+0:{"rsc":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"GlobeDistro"}],["$","meta","1",{"name":"description","content":"GlobeDistro helps artists and rights holders submit catalogs for acquisition review."}],["$","link","2",{"rel":"shortcut icon","href":"/favicon.svg"}],["$","link","3",{"rel":"icon","href":"/favicon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/apple-icon.png"}],["$","$L5","5",{}]]}]}]}],null]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"8evqg6cdg40nu6pPUv6p0"}
