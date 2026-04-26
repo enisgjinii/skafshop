@@ -1747,7 +1747,7 @@ https://music.youtube.com/channel/...`}
                 </motion.span>
               </div>
               <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 text-xs sm:text-sm text-muted-foreground text-center">
-                <span>© 2025 GlobeDistro. All rights reserved.</span>
+                <span>© 2026 GlobeDistro. All rights reserved.</span>
                 <div className="flex items-center gap-4">
                   <motion.a 
                     href="#" 
