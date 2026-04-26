@@ -14,3 +14,135 @@ next.user-config.*
 node_modules
 .next/
 .DS_Store
+
+.out
+out.zip
+package.json
+README.md
+skafshop-cpanel.tar.gz
+skafshop-cpanel.zip
+out/__next.__PAGE__.txt
+out/__next._full.txt
+out/__next._head.txt
+out/__next._index.txt
+out/__next._tree.txt
+out/404.html
+out/index.html
+out/index.txt
+out/404/index.html
+out/_next/static/chunks/00.jbu4t5r~-l.css
+out/_next/static/chunks/0k4xwts902-09.js
+out/_next/static/chunks/00la_7liqj~kn.js
+out/_next/static/chunks/0nw0xwl-ojo45.js
+out/_next/static/chunks/0vg462an52b8s.js
+out/_next/static/chunks/0z5oa9xw.scgv.js
+out/_next/static/chunks/03~yq9q893hmn.js
+out/_next/static/chunks/08z1ulc8qtyz_.js
+out/_next/static/chunks/15zioeq8vynwn.js
+out/_next/static/chunks/74c6194b-dd12321c2a851898.js
+out/_next/static/chunks/424-2ce4db8f8d79f856.js
+out/_next/static/chunks/627-01954a28bad043fc.js
+out/_next/static/chunks/8499a0a2-b874eda5c60e86f2.js
+out/_next/static/chunks/e9a6067a-245cb7c01492df9e.js
+out/_next/static/chunks/f6503f1c-76bd524eece75922.js
+out/_next/static/chunks/framework-3804ea39af33aa2e.js
+out/_next/static/chunks/main-4e14d56ad3ce1460.js
+out/_next/static/chunks/main-app-759ea2e1ed9bbea8.js
+out/_next/static/chunks/polyfills-42372ed130431b0a.js
+out/_next/static/chunks/turbopack-0fypq6q~f6m-s.js
+out/_next/static/chunks/webpack-d90c466d5a9d12ad.js
+out/_next/static/chunks/app/layout-4bfbee7ba30f5a34.js
+out/_next/static/chunks/app/page-7ec28063c864d8a7.js
+out/_next/static/chunks/app/_global-error/page-8dfef852e8542b60.js
+out/_next/static/chunks/app/_not-found/page-4220b1d827be7bb4.js
+out/_next/static/chunks/app/api/submissions/route-8dfef852e8542b60.js
+out/_next/static/chunks/next/dist/client/components/builtin/app-error-8dfef852e8542b60.js
+out/_next/static/chunks/next/dist/client/components/builtin/forbidden-8dfef852e8542b60.js
+out/_next/static/chunks/next/dist/client/components/builtin/global-error-ab1310d77366717b.js
+out/_next/static/chunks/next/dist/client/components/builtin/not-found-8dfef852e8542b60.js
+out/_next/static/chunks/next/dist/client/components/builtin/unauthorized-8dfef852e8542b60.js
+out/_next/static/CosqUVrV1FzWanFWWLRDz/_buildManifest.js
+out/_next/static/CosqUVrV1FzWanFWWLRDz/_clientMiddlewareManifest.js
+out/_next/static/CosqUVrV1FzWanFWWLRDz/_ssgManifest.js
+out/_next/static/css/316cb20214cde4ce.css
+out/_next/static/NHip4h4uC7NAIGPsHWnDy/_buildManifest.js
+out/_next/static/NHip4h4uC7NAIGPsHWnDy/_ssgManifest.js
+out/_not-found/__next._full.txt
+out/_not-found/__next._head.txt
+out/_not-found/__next._index.txt
+out/_not-found/__next._not-found.__PAGE__.txt
+out/_not-found/__next._not-found.txt
+out/_not-found/__next._tree.txt
+out/_not-found/index.html
+out/_not-found/index.txt
+out/assets/Macan Font/demo.html
+out/assets/Macan Font/MacanPanWeb-Bold.eot
+out/assets/Macan Font/MacanPanWeb-Bold.ttf
+out/assets/Macan Font/MacanPanWeb-Bold.woff
+out/assets/Macan Font/MacanPanWeb-BoldItalic.eot
+out/assets/Macan Font/MacanPanWeb-BoldItalic.ttf
+out/assets/Macan Font/MacanPanWeb-BoldItalic.woff
+out/assets/Macan Font/MacanPanWeb-BoldItalic.woff2
+out/assets/Macan Font/MacanPanWeb-Book.eot
+out/assets/Macan Font/MacanPanWeb-Book.ttf
+out/assets/Macan Font/MacanPanWeb-Book.woff
+out/assets/Macan Font/MacanPanWeb-Book.woff2
+out/assets/Macan Font/MacanPanWeb-BookItalic.eot
+out/assets/Macan Font/MacanPanWeb-BookItalic.ttf
+out/assets/Macan Font/MacanPanWeb-BookItalic.woff
+out/assets/Macan Font/MacanPanWeb-BookItalic.woff2
+out/assets/Macan Font/MacanPanWeb-Extrabold.eot
+out/assets/Macan Font/MacanPanWeb-Extrabold.ttf
+out/assets/Macan Font/MacanPanWeb-Extrabold.woff
+out/assets/Macan Font/MacanPanWeb-Extrabold.woff2
+out/assets/Macan Font/MacanPanWeb-ExtraboldItalic.eot
+out/assets/Macan Font/MacanPanWeb-ExtraboldItalic.ttf
+out/assets/Macan Font/MacanPanWeb-ExtraboldItalic.woff
+out/assets/Macan Font/MacanPanWeb-ExtraboldItalic.woff2
+out/assets/Macan Font/MacanPanWeb-Extralight.eot
+out/assets/Macan Font/MacanPanWeb-Extralight.ttf
+out/assets/Macan Font/MacanPanWeb-Extralight.woff
+out/assets/Macan Font/MacanPanWeb-Extralight.woff2
+out/assets/Macan Font/MacanPanWeb-ExtralightItalic.eot
+out/assets/Macan Font/MacanPanWeb-ExtralightItalic.ttf
+out/assets/Macan Font/MacanPanWeb-ExtralightItalic.woff
+out/assets/Macan Font/MacanPanWeb-ExtralightItalic.woff2
+out/assets/Macan Font/MacanPanWeb-Light.eot
+out/assets/Macan Font/MacanPanWeb-Light.ttf
+out/assets/Macan Font/MacanPanWeb-Light.woff
+out/assets/Macan Font/MacanPanWeb-Light.woff2
+out/assets/Macan Font/MacanPanWeb-LightItalic.eot
+out/assets/Macan Font/MacanPanWeb-LightItalic.ttf
+out/assets/Macan Font/MacanPanWeb-LightItalic.woff
+out/assets/Macan Font/MacanPanWeb-LightItalic.woff2
+out/assets/Macan Font/MacanPanWeb-Medium.eot
+out/assets/Macan Font/MacanPanWeb-Medium.ttf
+out/assets/Macan Font/MacanPanWeb-Medium.woff
+out/assets/Macan Font/MacanPanWeb-MediumItalic.eot
+out/assets/Macan Font/MacanPanWeb-MediumItalic.ttf
+out/assets/Macan Font/MacanPanWeb-MediumItalic.woff
+out/assets/Macan Font/MacanPanWeb-MediumItalic.woff2
+out/assets/Macan Font/MacanPanWeb-Regular.eot
+out/assets/Macan Font/MacanPanWeb-Regular.ttf
+out/assets/Macan Font/MacanPanWeb-Regular.woff
+out/assets/Macan Font/MacanPanWeb-RegularItalic.eot
+out/assets/Macan Font/MacanPanWeb-RegularItalic.ttf
+out/assets/Macan Font/MacanPanWeb-RegularItalic.woff
+out/assets/Macan Font/MacanPanWeb-RegularItalic.woff2
+out/assets/Macan Font/MacanPanWeb-Semibold.eot
+out/assets/Macan Font/MacanPanWeb-Semibold.ttf
+out/assets/Macan Font/MacanPanWeb-Semibold.woff
+out/assets/Macan Font/MacanPanWeb-SemiboldItalic.eot
+out/assets/Macan Font/MacanPanWeb-SemiboldItalic.ttf
+out/assets/Macan Font/MacanPanWeb-SemiboldItalic.woff
+out/assets/Macan Font/MacanPanWeb-SemiboldItalic.woff2
+out/assets/Macan Font/MacanPanWeb-Thin.eot
+out/assets/Macan Font/MacanPanWeb-Thin.ttf
+out/assets/Macan Font/MacanPanWeb-Thin.woff
+out/assets/Macan Font/MacanPanWeb-Thin.woff2
+out/assets/Macan Font/MacanPanWeb-ThinItalic.eot
+out/assets/Macan Font/MacanPanWeb-ThinItalic.ttf
+out/assets/Macan Font/MacanPanWeb-ThinItalic.woff
+out/assets/Macan Font/MacanPanWeb-ThinItalic.woff2
+out/assets/Macan Font/stylesheet.css
+scripts/build-cpanel-safe.sh

@@ -73,12 +73,22 @@ pnpm run build:cpanel:zip
 
 This creates both `skafshop-cpanel.zip` and `skafshop-cpanel.tar.gz` in the project root.
 
+Use these generated files directly. Do **not** compress the `out/` folder with Finder/GUI tools, because that can add `__MACOSX` and `._*` metadata entries that some cPanel/antivirus setups reject.
+
 If your hosting antivirus flags the ZIP, the safe packaging flow (already wired in `build:cpanel:zip`) does two things:
 
 - builds with Webpack (`next build --webpack`) instead of Turbopack bundles
 - removes unused demo/legacy font files from `out/assets/Macan Font` and keeps only the required `.woff2` files
 
 If ZIP is still blocked (`Sanesecurity.Foxhole.JS_Zip_*`), use one of these:
+
+- Build TAR only (recommended for this case):
+
+```bash
+pnpm run build:cpanel:tar
+```
+
+The TAR build is created in a metadata-safe format to avoid Linux `gtar` warnings like `LIBARCHIVE.xattr.com.apple.provenance` and to prevent `._*` entries.
 
 - Upload `skafshop-cpanel.tar.gz` instead (if your cPanel can extract tar.gz)
 - Or upload `out/` files directly via FTP/SFTP to `public_html/` (no archive)
